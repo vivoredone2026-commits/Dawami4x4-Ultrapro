@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061b43"><title>دوامي 4×4</title>
+<style>
+:root{--navy:#061b43;--blue:#0877ee;--green:#08b84d;--gold:#ffd42a;--panel:#102b59;--line:#7898d2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#06142f,#092d65 55%,#06152f);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:10px}
+.app{max-width:1050px;margin:auto;border:2px solid #7895c7;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#061b43ee,#06132e);box-shadow:0 15px 50px #0009}
+header{position:relative;padding:18px 16px 12px;text-align:center;background:radial-gradient(ellipse at 50% 0,#164f9d,#061b43 68%);min-height:165px}
+.brand{font-size:clamp(35px,8vw,64px);font-weight:1000;line-height:1.2;text-shadow:0 4px 12px #0008}.brand b{color:var(--gold)}.sub{font-size:clamp(15px,3vw,23px);font-weight:800;margin-top:5px}.gear{position:absolute;left:15px;top:15px;border:1px solid #7094ca;background:#0a2a58;border-radius:50%;width:46px;height:46px;font-size:24px;color:white}
+.hero{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}
+.stat,.status{border-radius:24px;padding:14px 10px;text-align:center;min-height:140px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 0 0 2px #ffffff20,0 7px 18px #0005}
+.stat.work{background:linear-gradient(145deg,#078b42,#04c653);border:2px solid #43ff86}.stat.rest{background:linear-gradient(145deg,#0757b8,#087efb);border:2px solid #54b8ff}.status{background:#03132d;border:7px solid #15db60;border-radius:50%;aspect-ratio:1;min-height:0;align-self:center;max-width:190px;width:100%;padding:8px}
+.stat small{font-size:clamp(13px,2.5vw,19px);font-weight:800}.num{font-size:clamp(38px,7vw,60px);font-weight:1000;line-height:1.15}.status strong{font-size:clamp(19px,3vw,28px);color:#31ed70}.status span{font-size:14px}
+.return{margin:0 14px 12px;border:2px solid #6585b9;background:#071a39;border-radius:30px;text-align:center;padding:8px;font-weight:800;font-size:clamp(14px,3vw,20px)}.return b{color:var(--gold)}
+.main{display:grid;grid-template-columns: minmax(0,2fr) minmax(230px,1fr);gap:10px;padding:0 12px 12px}
+.calendar,.holidays{background:#0a2047;border:2px solid #7594c7;border-radius:22px;overflow:hidden}
+.monthbar{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;font-size:clamp(21px,4vw,32px);font-weight:900}
+.monthbar button{width:45px;height:45px;border-radius:16px;background:#061832;border:1px solid #5275ad;color:white;font-size:28px}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:4px 8px}.week div{text-align:center;font-weight:800;font-size:clamp(11px,2vw,16px);padding:5px 0}
+.day{min-height:clamp(42px,7vw,60px);display:flex;align-items:center;justify-content:center;border-radius:12px;background:#075fda;font-size:clamp(17px,3vw,25px);font-weight:900;border:1px solid #398bff}.day.restday{background:#08a93e;border-color:#3be875}.day.today{outline:3px solid var(--gold);box-shadow:0 0 13px var(--gold)}.day.empty{background:transparent;border:0}
+.holidays h3{margin:0;padding:14px;background:#dbe8ff;color:#071a3b;font-size:21px;text-align:center}.holiday{display:grid;grid-template-columns:1fr 62px;align-items:center;min-height:63px;border-top:1px solid #829ac3;color:#fff}.holiday div{padding:8px;font-weight:800;text-align:center;font-size:14px}.holiday em{font-style:normal;font-size:30px;text-align:center;border-right:1px solid #829ac3;padding:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 12px 12px}.tile{border-radius:22px;padding:13px 8px;text-align:center;min-height:125px;border:2px solid #ffffff55;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-weight:900}.tile .ico{font-size:30px}.tile small{font-size:13px}.tile button{border:1px solid #ffffff55;border-radius:18px;padding:7px;background:#06152f99;color:white;font-weight:800;font-size:13px}.purple{background:linear-gradient(145deg,#7715c8,#320b87)}.orange{background:linear-gradient(145deg,#ff9b00,#b84a00)}.teal{background:linear-gradient(145deg,#00aab9,#00616d)}.blue{background:linear-gradient(145deg,#0878e9,#052a66)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:#111e34;border-top:2px solid #7594c7}nav button{background:transparent;color:#fff;border:0;border-left:1px solid #ffffff20;padding:10px 3px;font-weight:800;font-size:13px}nav button span{display:block;font-size:24px}nav button.active{background:#0757bb;border-radius:12px}
+footer{text-align:center;color:var(--gold);font-weight:900;font-size:clamp(16px,3vw,24px);padding:9px}
+.panel{display:none;padding:16px;margin:10px;border:1px solid #6685b9;border-radius:18px;background:#0a2047}.panel.show{display:block}.panel label{display:block;margin:12px 0 5px;font-weight:800}.panel input{width:100%;padding:12px;border-radius:10px;border:1px solid #7594c7;background:#06152f;color:white;font-size:17px}.panel button.action{margin-top:14px;padding:12px 20px;border:0;border-radius:12px;background:#08a94a;color:white;font-weight:900;font-size:16px}
+@media(max-width:650px){body{padding:3px}.app{border-radius:18px}.hero{gap:5px;padding:8px}.stat{min-height:115px;padding:8px 3px;border-radius:17px}.status{border-width:5px}.main{grid-template-columns:1fr;padding:0 7px 9px}.holidays{order:2}.tiles{grid-template-columns:repeat(2,1fr);padding:0 7px 8px}.tile{min-height:115px}.day{min-height:43px;border-radius:9px}.week,.days{gap:3px;padding:3px 5px}.monthbar{padding:7px}.monthbar button{width:38px;height:38px}.return{margin:0 8px 9px}header{min-height:130px}}
+</style></head>
+<body><div class="app">
+<header><button class="gear" onclick="showPanel('settings')" aria-label="الإعدادات">⚙</button><div class="brand"><b>4×4</b> دوامي</div><div class="sub">نظام العمل والعطلة بكل سهولة</div></header>
+<section class="hero">
+<div class="stat work"><small>🗓 أيام العمل المتبقية</small><div class="num" id="workLeft">—</div><small>يوم</small></div>
+<div class="status"><span>💼</span><span>أنت حالياً في</span><strong id="stateText">—</strong><span>✓</span></div>
+<div class="stat rest"><small>🏖 أيام العطلة المتبقية</small><div class="num" id="restLeft">—</div><small>يوم</small></div>
+</section>
+<div class="return">📅 تاريخ بداية الدوام: <b id="anchorLabel">31 ديسمبر 2026</b></div>
+<section class="main">
+<div class="calendar"><div class="monthbar"><button onclick="moveMonth(-1)">‹</button><span id="monthTitle"></span><button onclick="moveMonth(1)">›</button></div><div class="week"><div>الأحد</div><div>الإثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div><div>السبت</div></div><div class="days" id="days"></div></div>
+<div class="holidays"><h3>📣 المناسبات القادمة</h3><div id="holidayList"></div></div>
+</section>
+<section class="tiles">
+<div class="tile purple"><div><div class="ico">📊</div>إحصائيات شاملة</div><small>أيام العمل والعطلة على مدار السنة</small><button onclick="showPanel('stats')">عرض التفاصيل ❯</button></div>
+<div class="tile orange"><div><div class="ico">🔔</div>تنبيهات ذكية</div><small>تنبيه قبل العودة للعمل</small><button onclick="alert('يمكنك تفعيل التنبيهات من إعدادات المتصفح أو إضافتها كتطبيق إلى الشاشة الرئيسية.')">تفعيل التنبيهات 🔔</button></div>
+<div class="tile teal"><div><div class="ico">🔄</div>تغيير بداية الرواف</div><small>يمكنك تعديل التاريخ في أي وقت</small><button onclick="showPanel('settings')">تعديل الآن ✎</button></div>
+<div class="tile blue"><div><div class="ico">⭐</div>نظام 4×4</div><small>28 يوم عمل ثم 28 يوم عطلة</small><button onclick="showPanel('info')">معلومات النظام ✓</button></div>
+</section>
+<section class="panel" id="settings"><h3>⚙ إعدادات نظام الدوام</h3><label>تاريخ بداية دورة العمل</label><input type="date" id="anchorInput" value="2026-12-31"><label>أيام العمل</label><input type="number" id="workDays" min="1" max="90" value="28"><label>أيام العطلة</label><input type="number" id="restDays" min="1" max="90" value="28"><button class="action" onclick="saveSettings()">حفظ التغييرات</button></section>
+<section class="panel" id="stats"><h3>📊 إحصائيات السنة</h3><p id="statsText"></p><button class="action" onclick="hidePanels()">إغلاق</button></section>
+<section class="panel" id="info"><h3>⭐ نظام 4×4</h3><p>يحسب التطبيق أيام العمل والعطلة بالتناوب حسب تاريخ بداية الدورة الذي تحدده. الإعداد الافتراضي: 28 يوم عمل ثم 28 يوم عطلة.</p><button class="action" onclick="hidePanels()">إغلاق</button></section>
+<nav><button onclick="showPanel('stats')"><span>▥</span>إحصائيات</button><button onclick="moveMonth(-1)"><span>▦</span>التقويم</button><button class="active" onclick="hidePanels()"><span>⌂</span>الرئيسية</button><button onclick="showPanel('settings')"><span>⚙</span>الإعدادات</button><button onclick="showPanel('info')"><span>ⓘ</span>معلومات</button></nav>
+<footer>دوامي 4×4 ... تنظيم أفضل لحياة أريح</footer></div>
+<script>
+const arMonths=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let anchor=new Date(2026,11,31), work=28, rest=28, shown=new Date();
+const holidays=[['01 جانفي 2027','رأس السنة الميلادية','🎆'],['10 مارس 2027','عيد الفطر المبارك','🕌'],['01 ماي 2027','عيد العمال','👷'],['17 ماي 2027','عيد الأضحى المبارك','🕋'],['05 جويلية 2027','عيد الاستقلال','🇩🇿']];
+function dayInfo(date){let d=new Date(date.getFullYear(),date.getMonth(),date.getDate());let diff=Math.floor((d-anchor)/86400000),cycle=work+rest,pos=((diff%cycle)+cycle)%cycle;return {isWork:pos<work,left:pos<work?work-pos:cycle-pos,phase:pos<work?'العمل':'العطلة'};}
+function render(){let now=new Date(),info=dayInfo(now);document.getElementById('stateText').textContent=info.phase;document.getElementById('workLeft').textContent=info.isWork?info.left:0;document.getElementById('restLeft').textContent=info.isWork?rest:info.left;document.getElementById('anchorLabel').textContent=anchor.toLocaleDateString('ar-DZ',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('monthTitle').textContent=arMonths[shown.getMonth()]+' '+shown.getFullYear();let first=new Date(shown.getFullYear(),shown.getMonth(),1),count=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate(),offset=first.getDay(),out='';for(let i=0;i<offset;i++)out+='<div class="day empty"></div>';for(let n=1;n<=count;n++){let dt=new Date(shown.getFullYear(),shown.getMonth(),n),di=dayInfo(dt),today=dt.toDateString()===now.toDateString();out+=`<div class="day ${di.isWork?'':'restday'} ${today?'today':''}" title="${di.phase}">${n}</div>`;}document.getElementById('days').innerHTML=out;document.getElementById('holidayList').innerHTML=holidays.map(h=>`<div class="holiday"><div>${h[0]}<br>${h[1]}</div><em>${h[2]}</em></div>`).join('');
+let yearStart=new Date(now.getFullYear(),0,1),yearEnd=new Date(now.getFullYear()+1,0,1),wd=0,rd=0;for(let d=new Date(yearStart);d<yearEnd;d.setDate(d.getDate()+1)){if(dayInfo(d).isWork)wd++;else rd++;}document.getElementById('statsText').textContent=`خلال سنة ${now.getFullYear()} : ${wd} يوم عمل و ${rd} يوم عطلة حسب إعداداتك.`;}
+function moveMonth(n){shown=new Date(shown.getFullYear(),shown.getMonth()+n,1);render()}
+function showPanel(id){hidePanels();document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'})}
+function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'))}
+function saveSettings(){let v=document.getElementById('anchorInput').value;if(!v)return alert('اختر التاريخ أولاً');anchor=new Date(v+'T00:00:00');work=Math.max(1,Math.min(90,+document.getElementById('workDays').value||28));rest=Math.max(1,Math.min(90,+document.getElementById('restDays').value||28));render();hidePanels();alert('تم حفظ إعدادات الدوام')}
+document.getElementById('anchorInput').value='2026-12-31';render();
+</script></body></html>
